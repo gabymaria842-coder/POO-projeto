@@ -14,17 +14,27 @@ public class Reserva
     public DateTime Data { get; set; }
     public TimeSpan HoraInicio { get; set; }
     public TimeSpan HoraFim { get; set; }
-    public EstadoReserva Estado { get; private set; }
-    public string UtilizadorId { get; set; }
+    public EstadoReserva Estado { get; set; }
 
-    public Reserva(int id, DateTime data, TimeSpan horaInicio, TimeSpan horaFim, string utilizadorId)
+    // Associações indicadas no Diagrama de Classes:
+    public UtilizadorNormal Utilizador { get; set; }
+    public EspacoDesportivo Espaco { get; set; }
+
+    // Construtor vazio necessário para a leitura do JSON
+    public Reserva()
+    {
+    }
+
+    // Construtor atualizado que recebe o UtilizadorNormal e o EspacoDesportivo
+    public Reserva(int id, DateTime data, TimeSpan horaInicio, TimeSpan horaFim, UtilizadorNormal utilizador, EspacoDesportivo espaco)
     {
         Id = id;
         Data = data;
         HoraInicio = horaInicio;
         HoraFim = horaFim;
         Estado = EstadoReserva.Pendente; // Toda a reserva começa como PENDENTE
-        UtilizadorId = utilizadorId;
+        Utilizador = utilizador;
+        Espaco = espaco;
     }
 
     // Método para alterar o estado (ex: de Pendente para Confirmada ou Cancelada)
@@ -43,6 +53,9 @@ public class Reserva
 
     public override string ToString()
     {
-        return $"[Reserva #{Id}] Data: {Data:yyyy-MM-dd} | Horário: {HoraInicio} - {HoraFim} | Estado: {Estado} | Utilizador: {UtilizadorId}";
+        string nomeUtilizador = Utilizador != null ? Utilizador.Nome : "Desconhecido";
+        string nomeEspaco = Espaco != null ? Espaco.Nome : "Desconhecido";
+
+        return $"[Reserva #{Id}] Espaço: {nomeEspaco} | Data: {Data:yyyy-MM-dd} | Horário: {HoraInicio} - {HoraFim} | Estado: {Estado} | Utilizador: {nomeUtilizador}";
     }
 }
