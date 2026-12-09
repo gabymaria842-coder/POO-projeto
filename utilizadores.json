@@ -1,0 +1,16 @@
+[
+  {
+    "Id": "1",
+    "Nome": "Jo\u00E3o Silva",
+    "Email": "joao@email.pt",
+    "Perfil": "NORMAL",
+    "Password": "1234"
+  },
+  {
+    "Id": "2",
+    "Nome": "Ana Costa",
+    "Email": "ana@email.pt",
+    "Perfil": "NORMAL",
+    "Password": "1234"
+  }
+]

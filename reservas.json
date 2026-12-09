@@ -1,0 +1,92 @@
+[
+  {
+    "Id": 1,
+    "Data": "2026-12-10T00:00:00+00:00",
+    "HoraInicio": "14:00:00",
+    "HoraFim": "16:00:00",
+    "Estado": 2,
+    "Utilizador": {
+      "Id": "1",
+      "Nome": "Jo\u00E3o Silva",
+      "Email": "joao@email.pt",
+      "Perfil": "NORMAL",
+      "Password": "1234"
+    },
+    "Espaco": {
+      "Id": 1,
+      "Nome": "Campo Principal",
+      "Tipo": "Campo de futebol",
+      "Localizacao": "Zona Norte",
+      "Capacidade": 22,
+      "Estado": "Dispon\u00EDvel",
+      "Equipamentos": [
+        {
+          "Id": 101,
+          "Nome": "Bolas de Futebol",
+          "Quantidade": 10,
+          "EstadoConservacao": "Bom"
+        }
+      ]
+    }
+  },
+  {
+    "Id": 2,
+    "Data": "2026-12-10T00:00:00+00:00",
+    "HoraInicio": "14:00:00",
+    "HoraFim": "16:00:00",
+    "Estado": 1,
+    "Utilizador": {
+      "Id": "1",
+      "Nome": "Jo\u00E3o Silva",
+      "Email": "joao@email.pt",
+      "Perfil": "NORMAL",
+      "Password": "1234"
+    },
+    "Espaco": {
+      "Id": 1,
+      "Nome": "Campo Principal",
+      "Tipo": "Campo de futebol",
+      "Localizacao": "Zona Norte",
+      "Capacidade": 22,
+      "Estado": "Dispon\u00EDvel",
+      "Equipamentos": [
+        {
+          "Id": 101,
+          "Nome": "Bolas de Futebol",
+          "Quantidade": 10,
+          "EstadoConservacao": "Bom"
+        }
+      ]
+    }
+  },
+  {
+    "Id": 3,
+    "Data": "2026-12-10T00:00:00+00:00",
+    "HoraInicio": "14:00:00",
+    "HoraFim": "16:00:00",
+    "Estado": 2,
+    "Utilizador": {
+      "Id": "2",
+      "Nome": "Ana Costa",
+      "Email": "ana@email.pt",
+      "Perfil": "NORMAL",
+      "Password": "1234"
+    },
+    "Espaco": {
+      "Id": 1,
+      "Nome": "Campo Principal",
+      "Tipo": "Campo de futebol",
+      "Localizacao": "Zona Norte",
+      "Capacidade": 22,
+      "Estado": "Dispon\u00EDvel",
+      "Equipamentos": [
+        {
+          "Id": 101,
+          "Nome": "Bolas de Futebol",
+          "Quantidade": 10,
+          "EstadoConservacao": "Bom"
+        }
+      ]
+    }
+  }
+]

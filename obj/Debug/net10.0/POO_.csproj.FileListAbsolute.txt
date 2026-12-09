@@ -1,0 +1,15 @@
+C:\Users\tomas\OneDrive\Ambiente de Trabalho\POO_\bin\Debug\net10.0\POO_.exe
+C:\Users\tomas\OneDrive\Ambiente de Trabalho\POO_\bin\Debug\net10.0\POO_.deps.json
+C:\Users\tomas\OneDrive\Ambiente de Trabalho\POO_\bin\Debug\net10.0\POO_.runtimeconfig.json
+C:\Users\tomas\OneDrive\Ambiente de Trabalho\POO_\bin\Debug\net10.0\POO_.dll
+C:\Users\tomas\OneDrive\Ambiente de Trabalho\POO_\bin\Debug\net10.0\POO_.pdb
+C:\Users\tomas\OneDrive\Ambiente de Trabalho\POO_\obj\Debug\net10.0\POO_.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\tomas\OneDrive\Ambiente de Trabalho\POO_\obj\Debug\net10.0\POO_.AssemblyInfoInputs.cache
+C:\Users\tomas\OneDrive\Ambiente de Trabalho\POO_\obj\Debug\net10.0\POO_.AssemblyInfo.cs
+C:\Users\tomas\OneDrive\Ambiente de Trabalho\POO_\obj\Debug\net10.0\POO_.csproj.CoreCompileInputs.cache
+C:\Users\tomas\OneDrive\Ambiente de Trabalho\POO_\obj\Debug\net10.0\POO_.sourcelink.json
+C:\Users\tomas\OneDrive\Ambiente de Trabalho\POO_\obj\Debug\net10.0\POO_.dll
+C:\Users\tomas\OneDrive\Ambiente de Trabalho\POO_\obj\Debug\net10.0\refint\POO_.dll
+C:\Users\tomas\OneDrive\Ambiente de Trabalho\POO_\obj\Debug\net10.0\POO_.pdb
+C:\Users\tomas\OneDrive\Ambiente de Trabalho\POO_\obj\Debug\net10.0\POO_.genruntimeconfig.cache
+C:\Users\tomas\OneDrive\Ambiente de Trabalho\POO_\obj\Debug\net10.0\ref\POO_.dll
