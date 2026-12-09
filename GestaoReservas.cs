@@ -52,11 +52,10 @@ public class GestaoReservas
     }
 
     // Consultar por ID
-    public Reserva ConsultarPorId(int id)
-    {
-        return _reservas.FirstOrDefault(r => r.Id == id);
-    }
-
+    public Reserva? ConsultarPorId(int id)
+{
+    return _reservas.FirstOrDefault(r => r.Id == id);
+}
     // Alterar Reserva (Horários)
     public bool AlterarReserva(int id, DateTime novaData, TimeSpan novaHoraInicio, TimeSpan novaHoraFim)
     {
