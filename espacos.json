@@ -14,21 +14,5 @@
         "EstadoConservacao": "Bom"
       }
     ]
-  },
-  {
-    "Id": 1,
-    "Nome": "Campo Principal",
-    "Tipo": "Campo de futebol",
-    "Localizacao": "Zona Norte",
-    "Capacidade": 22,
-    "Estado": "Dispon\u00EDvel",
-    "Equipamentos": [
-      {
-        "Id": 101,
-        "Nome": "Bolas de Futebol",
-        "Quantidade": 10,
-        "EstadoConservacao": "Bom"
-      }
-    ]
   }
 ]
