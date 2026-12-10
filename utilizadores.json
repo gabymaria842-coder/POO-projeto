@@ -7,10 +7,10 @@
     "Password": "1234"
   },
   {
-    "Id": "2",
-    "Nome": "Ana Costa",
-    "Email": "ana@email.pt",
-    "Perfil": "NORMAL",
-    "Password": "1234"
+    "Id": "3",
+    "Nome": "Maria Admin",
+    "Email": "admin@email.pt",
+    "Perfil": "ADMIN",
+    "Password": "admin123"
   }
 ]

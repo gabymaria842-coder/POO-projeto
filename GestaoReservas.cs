@@ -13,14 +13,30 @@ public class GestaoReservas
     {
         _gestor = gestor;
 
-        if (_gestor != null && _gestor.listaReservas.Count > 0)
+        if (_gestor != null)
         {
             _reservas = _gestor.listaReservas;
-            _proximoId = _reservas.Max(r => r.Id) + 1;
+            if (_reservas.Count > 0)
+            {
+                _proximoId = _reservas.Max(r => r.Id) + 1;
+            }
         }
     }
 
-    // Criar Reserva (recebe o UtilizadorNormal e o EspacoDesportivo reais)
+    private bool ExisteSobreposicao(int espacoId, DateTime data, TimeSpan horaInicio, TimeSpan horaFim, int? ignorarReservaId = null)
+    {
+        return _reservas.Any(r =>
+            r != null &&
+            r.Espaco != null &&
+            r.Espaco.Id == espacoId &&
+            r.Data.Date == data.Date &&
+            r.Estado != EstadoReserva.Cancelada &&
+            (ignorarReservaId == null || r.Id != ignorarReservaId.Value) &&
+            horaInicio < r.HoraFim &&
+            horaFim > r.HoraInicio
+        );
+    }
+
     public Reserva CriarReserva(DateTime data, TimeSpan horaInicio, TimeSpan horaFim, UtilizadorNormal utilizador, EspacoDesportivo espaco)
     {
         if (horaInicio >= horaFim)
@@ -33,7 +49,19 @@ public class GestaoReservas
             throw new ArgumentException("Utilizador e espaço desportivo são obrigatórios.");
         }
 
-        Reserva novaReserva = new Reserva(_proximoId++, data, horaInicio, horaFim, utilizador, espaco);
+        EspacoDesportivo espacoAlvo = _gestor?.listaEspacos.FirstOrDefault(e => e.Id == espaco.Id) ?? espaco;
+
+        if (!espacoAlvo.VerificarDisponibilidade())
+        {
+            throw new InvalidOperationException($"O espaço '{espacoAlvo.Nome}' não está disponível (Estado: {espacoAlvo.Estado}).");
+        }
+
+        if (ExisteSobreposicao(espacoAlvo.Id, data, horaInicio, horaFim))
+        {
+            throw new InvalidOperationException("Já existe uma reserva para este espaço nesse dia e horário.");
+        }
+
+        Reserva novaReserva = new Reserva(_proximoId++, data, horaInicio, horaFim, utilizador, espacoAlvo);
         _reservas.Add(novaReserva);
 
         if (_gestor != null)
@@ -45,18 +73,16 @@ public class GestaoReservas
         return novaReserva;
     }
 
-    // Consultar todas as reservas
     public List<Reserva> ConsultarTodas()
     {
         return _reservas;
     }
 
-    // Consultar por ID
     public Reserva? ConsultarPorId(int id)
-{
-    return _reservas.FirstOrDefault(r => r.Id == id);
-}
-    // Alterar Reserva (Horários)
+    {
+        return _reservas.FirstOrDefault(r => r.Id == id);
+    }
+
     public bool AlterarReserva(int id, DateTime novaData, TimeSpan novaHoraInicio, TimeSpan novaHoraFim)
     {
         if (novaHoraInicio >= novaHoraFim)
@@ -65,10 +91,14 @@ public class GestaoReservas
         }
 
         Reserva reserva = ConsultarPorId(id);
-        if (reserva == null) return false;
+        if (reserva == null || reserva.Espaco == null) return false;
 
-        // Só permite alterar se ainda estiver Pendente ou Confirmada
         if (reserva.Estado == EstadoReserva.Cancelada || reserva.Estado == EstadoReserva.Concluida)
+        {
+            return false;
+        }
+
+        if (ExisteSobreposicao(reserva.Espaco.Id, novaData, novaHoraInicio, novaHoraFim, ignorarReservaId: id))
         {
             return false;
         }
@@ -83,7 +113,6 @@ public class GestaoReservas
         return true;
     }
 
-    // Alterar Estado (Aprovação por Administrador)
     public bool AlterarEstadoReserva(int id, EstadoReserva novoEstado)
     {
         Reserva reserva = ConsultarPorId(id);
@@ -99,7 +128,6 @@ public class GestaoReservas
         return true;
     }
 
-    // Cancelar Reserva
     public bool CancelarReserva(int id)
     {
         Reserva reserva = ConsultarPorId(id);

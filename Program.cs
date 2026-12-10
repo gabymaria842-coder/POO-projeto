@@ -36,11 +36,28 @@ class Program
         TimeSpan inicio = new TimeSpan(14, 0, 0);
         TimeSpan fim = new TimeSpan(16, 0, 0);
 
-        Reserva r1 = gestaoReservas.CriarReserva(dataTeste, inicio, fim, u1, campo1);
-        Reserva r2 = gestaoReservas.CriarReserva(dataTeste, inicio, fim, u2, campo1);
+        Reserva? r1 = null;
+        Reserva? r2 = null;
 
-        Console.WriteLine("Reserva 1 criada: " + r1);
-        Console.WriteLine("Reserva 2 criada (mesmo espaço/hora): " + r2);
+        try
+        {
+            r1 = gestaoReservas.CriarReserva(dataTeste, inicio, fim, u1, campo1);
+            Console.WriteLine("Reserva 1 criada: " + r1);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Erro ao criar Reserva 1: " + ex.Message);
+        }
+
+        try
+        {
+            r2 = gestaoReservas.CriarReserva(dataTeste, inicio, fim, u2, campo1);
+            Console.WriteLine("Reserva 2 criada (mesmo espaço/hora): " + r2);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Erro ao criar Reserva 2 (mesmo espaço/hora): " + ex.Message);
+        }
 
         Console.WriteLine("\n--- Todas as Reservas Após Tentativa Dupla ---");
         foreach (Reserva r in gestaoReservas.ConsultarTodas())
@@ -53,13 +70,16 @@ class Program
         gestor.FazerLogin("admin@email.pt", "admin123");
         Console.WriteLine("Sessão atual é ADMIN? " + gestor.UtilizadorAtualAdmin());
 
-        if (gestor.UtilizadorAtualAdmin())
+        if (r1 != null)
         {
-            gestaoReservas.AlterarEstadoReserva(r1.Id, EstadoReserva.Confirmada);
-            gestaoReservas.CancelarReserva(r2.Id);
+            admin.AprovarReserva(gestor, gestaoReservas, r1.Id);
+            Console.WriteLine($"Reserva #{r1.Id} após Admin aprovar: " + gestaoReservas.ConsultarPorId(r1.Id)?.Estado);
+        }
 
-            Console.WriteLine("Reserva #1 após Admin confirmar: " + gestaoReservas.ConsultarPorId(r1.Id)?.Estado);
-            Console.WriteLine("Reserva #2 após Admin cancelar: " + gestaoReservas.ConsultarPorId(r2.Id)?.Estado);
+        if (r2 != null)
+        {
+            admin.RejeitarReserva(gestor, gestaoReservas, r2.Id);
+            Console.WriteLine($"Reserva #{r2.Id} após Admin rejeitar: " + gestaoReservas.ConsultarPorId(r2.Id)?.Estado);
         }
 
         Console.WriteLine("\n=== 5. TESTAR REMOVER UTILIZADOR E ESPAÇO ===");

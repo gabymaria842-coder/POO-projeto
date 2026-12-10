@@ -65,20 +65,78 @@ namespace GestaoEspacosDesportivos
             if (espaco == null)
                 return false;
 
+            foreach (EspacoDesportivo e in listaEspacos)
+            {
+                if (e.Id == espaco.Id)
+                {
+                    Console.WriteLine($"Erro: Já existe um espaço desportivo com o ID {espaco.Id}.");
+                    return false;
+                }
+            }
+
             listaEspacos.Add(espaco);
             GuardarDados();
             Console.WriteLine("Espaço desportivo adicionado com sucesso.");
             return true;
         }
 
+        private bool ExisteSobreposicaoReserva(int espacoId, DateTime data, TimeSpan horaInicio, TimeSpan horaFim)
+        {
+            foreach (Reserva r in listaReservas)
+            {
+                if (r == null || r.Espaco == null)
+                    continue;
+
+                if (r.Estado == EstadoReserva.Cancelada)
+                    continue;
+
+                if (r.Espaco.Id == espacoId && r.Data.Date == data.Date)
+                {
+                    bool haSobreposicao = horaInicio < r.HoraFim && horaFim > r.HoraInicio;
+                    if (haSobreposicao)
+                        return true;
+                }
+            }
+            return false;
+        }
+
         public bool AdicionarReserva(Reserva reserva)
         {
-            if (reserva == null)
+            if (reserva == null || reserva.Espaco == null || reserva.Utilizador == null)
+            {
+                Console.WriteLine("Erro: Dados da reserva incompletos.");
                 return false;
+            }
 
+            if (reserva.HoraFim <= reserva.HoraInicio)
+            {
+                Console.WriteLine("Erro: A hora de fim tem de ser superior à hora de início.");
+                return false;
+            }
+
+            EspacoDesportivo espacoSistema = listaEspacos.Find(e => e.Id == reserva.Espaco.Id);
+            if (espacoSistema == null)
+            {
+                Console.WriteLine("Erro: Espaço desportivo não encontrado no sistema.");
+                return false;
+            }
+
+            if (!espacoSistema.VerificarDisponibilidade())
+            {
+                Console.WriteLine($"Erro: O espaço '{espacoSistema.Nome}' não está disponível (Estado atual: {espacoSistema.Estado}).");
+                return false;
+            }
+
+            if (ExisteSobreposicaoReserva(espacoSistema.Id, reserva.Data, reserva.HoraInicio, reserva.HoraFim))
+            {
+                Console.WriteLine("Erro: Já existe uma reserva para este espaço nesse dia e horário.");
+                return false;
+            }
+
+            reserva.Espaco = espacoSistema;
             listaReservas.Add(reserva);
             GuardarDados();
-            Console.WriteLine("Reserva adicionada com sucesso.");
+            Console.WriteLine("Reserva adicionada com sucesso (Estado: Pendente).");
             return true;
         }
 
