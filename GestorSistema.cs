@@ -203,8 +203,13 @@ namespace GestaoEspacosDesportivos
 
         public void TerminarSessao()
         {
+            if (utilizadorAtual != null)
+            {
+                GuardarDados();
+            }
+
             utilizadorAtual = null;
-            Console.WriteLine("Sessão terminada.");
+            Console.WriteLine("Sessão terminada e dados guardados.");
         }
 
         public bool UtilizadorAtualAdmin()
@@ -267,5 +272,9 @@ namespace GestaoEspacosDesportivos
                 Console.WriteLine("Erro ao carregar os dados: " + ex.Message);
             }
         }
+
+        
+
+        
     }
 }
